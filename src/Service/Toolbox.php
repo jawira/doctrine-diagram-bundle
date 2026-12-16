@@ -72,17 +72,21 @@ class Toolbox
   }
 
   /**
-   * Read an array of strings from Command input.
+   * Read a Symfony Console option that accepts multiple values.
    *
-   * Null value is important, it must be returned when option is not set.
-   * This method will make PHPStan happy.
+   * Symfony returns an empty array when an array option is not passed. This
+   * method returns null instead, because null means "not set by the user, use
+   * the value from the bundle configuration". An empty array is never returned.
    *
-   * @return string[]|null
+   * It also validates that every value is a string, which makes PHPStan happy.
+   *
+   * @return non-empty-array<string>|null
    */
   public function readArrayOrNullOption(InputInterface $input, string $optionName): ?array
   {
     $value = $input->getOption($optionName);
-    if ($value === null) {
+    // Symfony returns an empty array when an array option is not set
+    if ($value === null || $value === []) {
       return null;
     }
     is_array($value) or throw new InvalidArgumentException('Input value must be array');
@@ -90,7 +94,7 @@ class Toolbox
       is_string($item) or throw new UnexpectedValueException('Array element must be string');
     }
 
-    /** @var string[] $value */
+    /** @var non-empty-array<string> $value */
     return $value;
   }
 }

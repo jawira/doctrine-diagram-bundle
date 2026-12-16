@@ -5,7 +5,7 @@
 
   <target name="setup" depends="composer:install"/>
   <target name="qa"
-          depends="composer:normalize,composer:validate,cs:fix,cs:check,phpstan:analyse,composer:audit"/>
+          depends="composer:validate,cs:fix,cs:check,phpstan:analyse,phpunit:check,composer:audit"/>
   <target name="docs" depends="plantuml:convert,mkdocs:serve"/>
 
 
@@ -16,6 +16,12 @@
       <arg value="--ansi"/>
       <arg value="--level=max"/>
       <arg path="src"/>
+    </exec>
+  </target>
+
+  <target name="phpunit:check" description="Run tests">
+    <exec executable="vendor/bin/phpunit" passthru="true" checkreturn="true">
+      <arg value="--colors=always"/>
     </exec>
   </target>
 
@@ -39,15 +45,6 @@
   <target name="composer:validate" description="Validate composer.json">
     <composer command="validate">
       <arg value="--ansi"/>
-    </composer>
-  </target>
-
-  <target name="composer:normalize" description="Normalize composer.json">
-    <composer command="normalize">
-      <arg value="--ansi"/>
-      <arg value="--diff"/>
-      <arg value="--indent-size=2"/>
-      <arg value="--indent-style=space"/>
     </composer>
   </target>
 
