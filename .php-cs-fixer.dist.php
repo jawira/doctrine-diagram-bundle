@@ -1,20 +1,39 @@
 <?php declare(strict_types=1);
-$config = new PhpCsFixer\Config();
 
-// https://cs.symfony.com/doc/rules/index.html
+use Jawira\AnnotationUpdater\AnnotationUpdater;
+use PhpCsFixer\Config;
+use PhpCsFixer\Finder;
+
+$year = \date('Y');
 $rules = [
-  'braces' => true,
+  '@PSR12' => true,
+  '@PHP8x2Migration' => true, // Update this according to your PHP version
+  '@PhpCsFixer' => true,
+  'return_assignment' => false,
   'declare_strict_types' => true,
-  'heredoc_to_nowdoc' => true,
-  'no_binary_string' => true,
-  'no_trailing_whitespace' => true,
-  'no_unused_imports' => true,
-  'simple_to_complex_string_variable' => true,
-  'simplified_if_return' => true,
-  'single_blank_line_at_eof' => true,
-  'single_quote' => true,
-  'switch_case_space' => true,
-  'octal_notation' => true,
+  'linebreak_after_opening_tag' => false,
+  'blank_line_after_opening_tag' => false,
+  'native_function_invocation' => ['include' => ['@internal']],
+  'global_namespace_import' => ['import_classes' => true, 'import_constants' => true, 'import_functions' => true],
+  'phpdoc_to_comment' => ['ignored_tags' => ['var', 'param']], // Used to fix Psalm complaints
+  AnnotationUpdater::NAME => [
+    AnnotationUpdater::ANNOTATIONS => [
+      ['tag' => 'author', 'value' => 'Jawira Portugal <dev@tugal.be>', 'mode' => 'preserve'],
+      ['tag' => 'copyright', 'value' => "© 2021-{$year} Jawira Portugal", 'mode' => 'replace'],
+      ['tag' => 'throws', 'mode' => 'remove'],
+    ],
+  ],
 ];
+$finder = Finder::create()
+  ->in([__DIR__.'/src', __DIR__.'/tests'])
+  ->append([__FILE__])
+;
 
-return $config->setRules($rules)->setHideProgress(true)->setIndent('  ');
+return (new Config())
+  ->setHideProgress(true)
+  ->setRiskyAllowed(true)
+  ->setIndent('  ')
+  ->setFinder($finder)
+  ->registerCustomFixers([new AnnotationUpdater()])
+  ->setRules($rules)
+;

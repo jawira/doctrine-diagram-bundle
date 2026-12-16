@@ -6,40 +6,45 @@ use Jawira\DoctrineDiagramBundle\Constants\Converter;
 use Jawira\DoctrineDiagramBundle\Constants\Format;
 use Jawira\PlantUmlClient\Client;
 use Jawira\PlantUmlToImage\PlantUml;
+use RuntimeException;
+
+use function is_string;
 
 /**
  * Convert PUML diagram to another format when required.
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2021-2026 Jawira Portugal
  */
 class ConversionService
 {
   public function __construct(
     private readonly PlantUml $pumlToImage,
-    private readonly Toolbox  $toolbox,
-    private readonly string   $format,
-    private readonly ?string  $jar,
-    private readonly string   $server,
-    private readonly string   $converter,
-  ) {
-  }
+    private readonly Toolbox $toolbox,
+    private readonly string $format,
+    private readonly ?string $jar,
+    private readonly string $server,
+    private readonly string $converter,
+  ) {}
 
   public function convert(string $puml, ?string $format, ?string $converter, ?string $server, ?string $jar): string
   {
     // Fallback values from doctrine_diagram.yaml
-    $format    ??= $this->format;
+    $format ??= $this->format;
     $converter ??= $this->converter;
-    $server    ??= $this->server;
-    $jar       ??= $this->jar;
+    $server ??= $this->server;
+    $jar ??= $this->jar;
 
-    if ($format === Format::PUML) {
+    if (Format::PUML === $format) {
       return $puml;
     }
-    $this->toolbox->isValidFormat($format) or throw new \RuntimeException("Invalid format {$format}.");
+    $this->toolbox->isValidFormat($format) or throw new RuntimeException("Invalid format {$format}.");
 
     return match ($converter) {
-      Converter::JAR    => $this->convertWithJar($puml, $format, $jar),
+      Converter::JAR => $this->convertWithJar($puml, $format, $jar),
       Converter::SERVER => $this->convertWithServer($puml, $format, $server),
-      Converter::AUTO   => $this->convertAuto($puml, $format, $server, $jar),
-      default           => throw new \RuntimeException('Invalid converter')
+      Converter::AUTO => $this->convertAuto($puml, $format, $server, $jar),
+      default => throw new RuntimeException('Invalid converter')
     };
   }
 
@@ -61,22 +66,23 @@ class ConversionService
   /**
    * Converts PlantUml diagram using jar file or executable as fallback.
    *
-   * @param string|null $jar When `null` {@see DoctrineDiagram} will try to find Jar.
+   * @param null|string $jar when `null` {@see DoctrineDiagram} will try to find Jar
    */
   private function convertWithJar(string $puml, string $format, ?string $jar): string
   {
     if (is_string($jar)) {
       $this->pumlToImage->setJar($jar);
     }
+
     return $this->pumlToImage->convertTo($puml, $format);
   }
 
   /**
    * Convert diagram from Puml to another format using remote PlantUML server.
    *
-   * @param string $puml   Diagram in puml format.
-   * @param string $format Convert puml diagram to this format.
-   * @param string $server PlantUML server to use to do conversion.
+   * @param string $puml   diagram in puml format
+   * @param string $format convert puml diagram to this format
+   * @param string $server plantUML server to use to do conversion
    */
   private function convertWithServer(string $puml, string $format, string $server): string
   {

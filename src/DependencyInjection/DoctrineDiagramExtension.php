@@ -3,12 +3,16 @@
 namespace Jawira\DoctrineDiagramBundle\DependencyInjection;
 
 use Jawira\DoctrineDiagramBundle\Constants\Config as C;
+use Jawira\DoctrineDiagramBundle\Service\Toolbox;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
-use Jawira\DoctrineDiagramBundle\Service\Toolbox;
 
+/**
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2021-2026 Jawira Portugal
+ */
 class DoctrineDiagramExtension extends Extension
 {
   public function load(array $configs, ContainerBuilder $container): void
@@ -62,7 +66,7 @@ class DoctrineDiagramExtension extends Extension
     $container->setParameter(Toolbox::concat(C::ROOT, C::CONVERT, C::JAR), $config[C::CONVERT][C::JAR]);
     $container->setParameter(Toolbox::concat(C::ROOT, C::CONVERT, C::SERVER), $config[C::CONVERT][C::SERVER]);
 
-    $loader = new PhpFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
+    $loader = new PhpFileLoader($container, new FileLocator(__DIR__.'/../Resources/config'));
     $loader->load('services.php');
   }
 }

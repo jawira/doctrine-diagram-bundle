@@ -8,6 +8,9 @@ namespace Jawira\DoctrineDiagramBundle\Constants;
  * Must match values from {@see \Jawira\DoctrineDiagramContracts\Size}.
  *
  * @internal
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2021-2026 Jawira Portugal
  */
 class Size
 {

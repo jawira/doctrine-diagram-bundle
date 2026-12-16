@@ -6,6 +6,9 @@ namespace Jawira\DoctrineDiagramBundle\Constants;
  * All fallback values for configuration file.
  *
  * @internal
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2021-2026 Jawira Portugal
  */
 class Fallback
 {

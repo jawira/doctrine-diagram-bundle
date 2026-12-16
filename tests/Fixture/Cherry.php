@@ -2,6 +2,8 @@
 
 namespace Jawira\DoctrineDiagramBundle\Tests\Fixture;
 
-class Cherry
-{
-}
+/**
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2021-2026 Jawira Portugal
+ */
+class Cherry {}

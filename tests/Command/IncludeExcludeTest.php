@@ -19,8 +19,24 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
+use function array_filter;
+use function array_map;
+use function array_values;
+use function bin2hex;
+use function file_get_contents;
+use function is_file;
+use function random_bytes;
+use function str_contains;
+use function sys_get_temp_dir;
+use function unlink;
+
 /**
  * Values from config file must be used when `--include` and `--exclude` are not set, otherwise options have priority.
+ *
+ * @internal
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2021-2026 Jawira Portugal
  */
 #[CoversNothing]
 class IncludeExcludeTest extends TestCase
@@ -31,7 +47,7 @@ class IncludeExcludeTest extends TestCase
 
   protected function setUp(): void
   {
-    $this->filename = sys_get_temp_dir() . '/doctrine-diagram-' . bin2hex(random_bytes(8)) . '.puml';
+    $this->filename = sys_get_temp_dir().'/doctrine-diagram-'.bin2hex(random_bytes(8)).'.puml';
   }
 
   protected function tearDown(): void
@@ -51,7 +67,7 @@ class IncludeExcludeTest extends TestCase
   {
     $connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
     foreach (self::NAMES as $name) {
-      $connection->executeStatement("CREATE TABLE $name (id INTEGER PRIMARY KEY)");
+      $connection->executeStatement("CREATE TABLE {$name} (id INTEGER PRIMARY KEY)");
     }
     $doctrine = self::createStub(ManagerRegistry::class);
     $doctrine->method('getConnection')->willReturn($connection);
@@ -89,10 +105,15 @@ class IncludeExcludeTest extends TestCase
   public static function filterProvider(): iterable
   {
     yield 'no filters' => [[], [], ['Apple', 'Banana', 'Cherry']];
+
     yield 'exclude from config' => [['exclude' => ['*Apple']], [], ['Banana', 'Cherry']];
+
     yield 'include from config' => [['include' => ['*Apple']], [], ['Apple']];
+
     yield 'exclude option has priority' => [['exclude' => ['*Apple']], ['--exclude' => ['*Banana']], ['Apple', 'Cherry']];
+
     yield 'include option has priority' => [['include' => ['*Apple']], ['--include' => ['*Banana']], ['Banana']];
+
     yield 'include option keeps exclude from config' => [
       ['exclude' => ['*Apple']],
       ['--include' => ['*Apple', '*Banana']],
@@ -121,7 +142,7 @@ class IncludeExcludeTest extends TestCase
     $tester->execute($options);
     $tester->assertCommandIsSuccessful();
 
-    return (string)file_get_contents($this->filename);
+    return (string) file_get_contents($this->filename);
   }
 
   /**
