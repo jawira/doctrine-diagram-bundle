@@ -7,6 +7,7 @@ use Jawira\DoctrineDiagramBundle\Constants\Format;
 use ReflectionClass;
 use Symfony\Component\Console\Input\InputInterface;
 use UnexpectedValueException;
+
 use function boolval;
 use function implode;
 use function in_array;
@@ -17,6 +18,9 @@ use function str_ends_with;
 
 /**
  * @internal
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2021-2026 Jawira Portugal
  */
 class Toolbox
 {
@@ -25,7 +29,7 @@ class Toolbox
    */
   public function appendExtension(string $filename, string $extension): string
   {
-    return str_ends_with($filename, ".$extension") ? $filename : "$filename.$extension";
+    return str_ends_with($filename, ".{$extension}") ? $filename : "{$filename}.{$extension}";
   }
 
   /**
@@ -47,13 +51,14 @@ class Toolbox
   public function isValidFormat(string $format): bool
   {
     $reflectionClass = new ReflectionClass(Format::class);
+
     return in_array($format, $reflectionClass->getConstants(), true);
   }
 
   /**
    * Concatenate string using a dot.
    */
-  static public function concat(string ...$params): string
+  public static function concat(string ...$params): string
   {
     return implode('.', $params);
   }
@@ -80,13 +85,13 @@ class Toolbox
    *
    * It also validates that every value is a string, which makes PHPStan happy.
    *
-   * @return non-empty-array<string>|null
+   * @return null|non-empty-array<string>
    */
   public function readArrayOrNullOption(InputInterface $input, string $optionName): ?array
   {
     $value = $input->getOption($optionName);
     // Symfony returns an empty array when an array option is not set
-    if ($value === null || $value === []) {
+    if (null === $value || [] === $value) {
       return null;
     }
     is_array($value) or throw new InvalidArgumentException('Input value must be array');

@@ -39,6 +39,7 @@
   },
   "require-dev": {
     "friendsofphp/php-cs-fixer": "^3.95.33",
+    "jawira/annotation-updater": "^1.1",
     "jawira/plantuml": "^1.2026.10",
     "jawira/skeleton": "^2.35",
     "phpstan/extension-installer": "^1.4.4",

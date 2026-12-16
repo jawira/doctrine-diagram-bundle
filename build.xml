@@ -4,8 +4,7 @@
 
 
   <target name="setup" depends="composer:install"/>
-  <target name="qa"
-          depends="composer:validate,cs:fix,cs:check,phpstan:analyse,phpunit:check,composer:audit"/>
+  <target name="qa" depends="composer:validate,cs:fix,cs:check,phpstan:analyse,phpunit:check,composer:audit"/>
   <target name="docs" depends="plantuml:convert,mkdocs:serve"/>
 
 
@@ -86,21 +85,15 @@
 
   <target name="cs:fix" description="Fixes code style in src dir.">
     <exec executable="vendor/bin/php-cs-fixer" passthru="true" checkreturn="true">
-      <arg value="--ansi"/>
-      <arg value="--no-interaction"/>
-      <arg value="--allow-risky=yes"/>
+      <arg line="--diff --allow-risky=yes --ansi --no-interaction --verbose"/>
       <arg value="fix"/>
-      <arg file="src"/>
     </exec>
   </target>
 
   <target name="cs:check" description="Checks if configured files/directories comply with configured rules.">
     <exec executable="vendor/bin/php-cs-fixer" passthru="true" checkreturn="true">
-      <arg value="--ansi"/>
-      <arg value="--no-interaction"/>
-      <arg value="--allow-risky=yes"/>
+      <arg line="--diff --allow-risky=yes --ansi --no-interaction --verbose"/>
       <arg value="check"/>
-      <arg file="src"/>
     </exec>
   </target>
 

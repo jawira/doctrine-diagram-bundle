@@ -26,7 +26,8 @@ return function (ContainerConfigurator $container): void {
     ->arg('$theme', param(Toolbox::concat(C::ROOT, C::ER, C::THEME)))
     ->arg('$connection', param(Toolbox::concat(C::ROOT, C::ER, C::CONNECTION)))
     ->arg('$include', param(Toolbox::concat(C::ROOT, C::ER, C::INCLUDE)))
-    ->arg('$exclude', param(Toolbox::concat(C::ROOT, C::ER, C::EXCLUDE)));
+    ->arg('$exclude', param(Toolbox::concat(C::ROOT, C::ER, C::EXCLUDE)))
+  ;
 
   $services->set('jawira.doctrine_diagram.class_diagram', ClassDiagram::class)
     // services
@@ -36,7 +37,8 @@ return function (ContainerConfigurator $container): void {
     ->arg('$theme', param(Toolbox::concat(C::ROOT, C::CLASSN, C::THEME)))
     ->arg('$em', param(Toolbox::concat(C::ROOT, C::CLASSN, C::EM)))
     ->arg('$include', param(Toolbox::concat(C::ROOT, C::CLASSN, C::INCLUDE)))
-    ->arg('$exclude', param(Toolbox::concat(C::ROOT, C::CLASSN, C::EXCLUDE)));
+    ->arg('$exclude', param(Toolbox::concat(C::ROOT, C::CLASSN, C::EXCLUDE)))
+  ;
 
   $services->set('jawira.doctrine_diagram.conversion_service', ConversionService::class)
     // services
@@ -46,7 +48,8 @@ return function (ContainerConfigurator $container): void {
     ->arg('$format', param(Toolbox::concat(C::ROOT, C::CONVERT, C::FORMAT)))
     ->arg('$converter', param(Toolbox::concat(C::ROOT, C::CONVERT, C::CONVERTER)))
     ->arg('$jar', param(Toolbox::concat(C::ROOT, C::CONVERT, C::JAR)))
-    ->arg('$server', param(Toolbox::concat(C::ROOT, C::CONVERT, C::SERVER)));
+    ->arg('$server', param(Toolbox::concat(C::ROOT, C::CONVERT, C::SERVER)))
+  ;
 
   $services->set('jawira.doctrine_diagram.dump_service', DumpService::class)
     // services
@@ -54,7 +57,8 @@ return function (ContainerConfigurator $container): void {
     // parameters
     ->arg('$erFilename', param(Toolbox::concat(C::ROOT, C::ER, C::FILENAME)))
     ->arg('$classFilename', param(Toolbox::concat(C::ROOT, C::CLASSN, C::FILENAME)))
-    ->arg('$format', param(Toolbox::concat(C::ROOT, C::CONVERT, C::FORMAT)));
+    ->arg('$format', param(Toolbox::concat(C::ROOT, C::CONVERT, C::FORMAT)))
+  ;
 
   $services->set('jawira.doctrine_diagram.er_command', ErCommand::class)
     ->arg('$erDiagram', service('jawira.doctrine_diagram.er_diagram'))
@@ -62,7 +66,8 @@ return function (ContainerConfigurator $container): void {
     ->arg('$dumpService', service('jawira.doctrine_diagram.dump_service'))
     ->arg('$toolbox', service('.jawira.doctrine_diagram.toolbox'))
     ->tag('console.command')
-    ->private();
+    ->private()
+  ;
 
   $services->set('jawira.doctrine_diagram.class_command', ClassCommand::class)
     ->arg('$classDiagram', service('jawira.doctrine_diagram.class_diagram'))
@@ -70,5 +75,6 @@ return function (ContainerConfigurator $container): void {
     ->arg('$dumpService', service('jawira.doctrine_diagram.dump_service'))
     ->arg('$toolbox', service('.jawira.doctrine_diagram.toolbox'))
     ->tag('console.command')
-    ->private();
+    ->private()
+  ;
 };

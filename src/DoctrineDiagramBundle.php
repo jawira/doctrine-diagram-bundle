@@ -6,7 +6,6 @@ use Symfony\Component\HttpKernel\Bundle\Bundle;
 
 /**
  * @author  Jawira PORTUGAL
+ * @copyright © 2021-2026 Jawira Portugal
  */
-class DoctrineDiagramBundle extends Bundle
-{
-}
+class DoctrineDiagramBundle extends Bundle {}

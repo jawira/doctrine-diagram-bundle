@@ -15,18 +15,18 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-
 /**
  * @author  Jawira Portugal
+ * @copyright © 2021-2026 Jawira Portugal
  */
 #[AsCommand('doctrine:diagram:class', 'Create a Class diagram.')]
 class ClassCommand extends Command
 {
   public function __construct(
-    private readonly ClassDiagram      $classDiagram,
+    private readonly ClassDiagram $classDiagram,
     private readonly ConversionService $conversionService,
-    private readonly DumpService       $dumpService,
-    private readonly Toolbox           $toolbox,
+    private readonly DumpService $dumpService,
+    private readonly Toolbox $toolbox,
   ) {
     parent::__construct();
   }
@@ -34,7 +34,7 @@ class ClassCommand extends Command
   protected function configure(): void
   {
     $this
-      ->setHelp('Create a Class diagram using a Doctrine ORM Entity Manager.' . PHP_EOL . PHP_EOL . Info::HELP)
+      ->setHelp('Create a Class diagram using a Doctrine ORM Entity Manager.'.PHP_EOL.PHP_EOL.Info::HELP)
       ->addOption(Config::FILENAME, null, InputOption::VALUE_REQUIRED, Info::FILE_NAME)
       ->addOption(Config::FORMAT, null, InputOption::VALUE_REQUIRED, Info::FORMAT)
       ->addOption(Config::SIZE, null, InputOption::VALUE_REQUIRED, Info::SIZE)
@@ -44,7 +44,8 @@ class ClassCommand extends Command
       ->addOption(Config::EM, null, InputOption::VALUE_REQUIRED, Info::EM)
       ->addOption(Config::THEME, null, InputOption::VALUE_REQUIRED, Info::THEME)
       ->addOption(Config::INCLUDE, null, InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, Info::INCLUDE_CLASS)
-      ->addOption(Config::EXCLUDE, null, InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, Info::EXCLUDE_CLASS);
+      ->addOption(Config::EXCLUDE, null, InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, Info::EXCLUDE_CLASS)
+    ;
   }
 
   protected function execute(InputInterface $input, OutputInterface $output): int
@@ -52,22 +53,22 @@ class ClassCommand extends Command
     $errorStyle = (new SymfonyStyle($input, $output))->getErrorStyle();
     $errorStyle->text(Info::CREDITS);
 
-    $emName    = $this->toolbox->readStringOrNullOption($input, Config::EM);
-    $size      = $this->toolbox->readStringOrNullOption($input, Config::SIZE);
-    $format    = $this->toolbox->readStringOrNullOption($input, Config::FORMAT);
-    $server    = $this->toolbox->readStringOrNullOption($input, Config::SERVER);
+    $emName = $this->toolbox->readStringOrNullOption($input, Config::EM);
+    $size = $this->toolbox->readStringOrNullOption($input, Config::SIZE);
+    $format = $this->toolbox->readStringOrNullOption($input, Config::FORMAT);
+    $server = $this->toolbox->readStringOrNullOption($input, Config::SERVER);
     $converter = $this->toolbox->readStringOrNullOption($input, Config::CONVERTER);
-    $jar       = $this->toolbox->readStringOrNullOption($input, Config::JAR);
-    $filename  = $this->toolbox->readStringOrNullOption($input, Config::FILENAME);
-    $theme     = $this->toolbox->readStringOrNullOption($input, Config::THEME);
-    $include   = $this->toolbox->readArrayOrNullOption($input, Config::INCLUDE);
-    $exclude   = $this->toolbox->readArrayOrNullOption($input, Config::EXCLUDE);
+    $jar = $this->toolbox->readStringOrNullOption($input, Config::JAR);
+    $filename = $this->toolbox->readStringOrNullOption($input, Config::FILENAME);
+    $theme = $this->toolbox->readStringOrNullOption($input, Config::THEME);
+    $include = $this->toolbox->readArrayOrNullOption($input, Config::INCLUDE);
+    $exclude = $this->toolbox->readArrayOrNullOption($input, Config::EXCLUDE);
 
-    $puml     = $this->classDiagram->generatePuml($emName, $size, $theme, $include, $exclude);
-    $content  = $this->conversionService->convert($puml, $format, $converter, $server, $jar);
+    $puml = $this->classDiagram->generatePuml($emName, $size, $theme, $include, $exclude);
+    $content = $this->conversionService->convert($puml, $format, $converter, $server, $jar);
     $fullName = $this->dumpService->dumpClassDiagram($content, $filename, $format);
 
-    $errorStyle->success("Class diagram: $fullName");
+    $errorStyle->success("Class diagram: {$fullName}");
 
     return Command::SUCCESS;
   }

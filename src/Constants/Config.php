@@ -4,6 +4,9 @@ namespace Jawira\DoctrineDiagramBundle\Constants;
 
 /**
  * @internal
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2021-2026 Jawira Portugal
  */
 class Config
 {
