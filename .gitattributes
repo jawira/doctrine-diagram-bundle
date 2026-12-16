@@ -1,6 +1,7 @@
 /.github	export-ignore
 /docs		export-ignore
 /resources	export-ignore
+/tests		export-ignore
 
 /.editorconfig			export-ignore
 /.gitattributes			export-ignore
@@ -9,6 +10,7 @@
 /build.svg				export-ignore
 /build.xml				export-ignore
 /mkdocs.yml				export-ignore
+/phpunit.xml.dist		export-ignore
 
 *.php	text	eol=lf	diff=php
 *.js	text	eol=lf
