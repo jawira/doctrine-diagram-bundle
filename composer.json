@@ -31,20 +31,24 @@
     "jawira/entity-draw": "^2.0",
     "jawira/plantuml-client": "^1.0",
     "jawira/plantuml-to-image": "^1.1",
-    "symfony/config": "^7.0 || ^8.0",
-    "symfony/console": "^7.0 || ^8.0",
-    "symfony/dependency-injection": "^7.0 || ^8.0",
-    "symfony/filesystem": "^7.0 || ^8.0",
-    "symfony/http-kernel": "^7.0 || ^8.0"
+    "symfony/config": "^7.4 || ^8.0",
+    "symfony/console": "^7.4 || ^8.0",
+    "symfony/dependency-injection": "^7.4 || ^8.0",
+    "symfony/filesystem": "^7.4 || ^8.0",
+    "symfony/http-kernel": "^7.4 || ^8.0"
   },
   "require-dev": {
-    "ergebnis/composer-normalize": "^2.42",
-    "friendsofphp/php-cs-fixer": "^3.54",
-    "jawira/plantuml": "^1.2024.4",
-    "jawira/skeleton": "^2.22",
-    "phpstan/extension-installer": "^1.3.1",
+    "friendsofphp/php-cs-fixer": "^3.95.33",
+    "jawira/annotation-updater": "^1.1",
+    "jawira/plantuml": "^1.2026.10",
+    "jawira/skeleton": "^2.35",
+    "phpstan/extension-installer": "^1.4.4",
     "phpstan/phpstan": "*",
-    "phpstan/phpstan-symfony": "*"
+    "phpstan/phpstan-symfony": "*",
+    "phpunit/phpunit": "^11.5.58"
+  },
+  "conflict": {
+    "jawira/plantuml": "v1.2026.7.* || v1.2026.8.*"
   },
   "suggest": {
     "jawira/plantuml": "Install PlantUML executable/jar with Composer."
@@ -54,9 +58,13 @@
       "Jawira\\DoctrineDiagramBundle\\": "src/"
     }
   },
+  "autoload-dev": {
+    "psr-4": {
+      "Jawira\\DoctrineDiagramBundle\\Tests\\": "tests/"
+    }
+  },
   "config": {
     "allow-plugins": {
-      "ergebnis/composer-normalize": true,
       "phpstan/extension-installer": true
     },
     "platform-check": true,

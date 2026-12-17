@@ -6,6 +6,9 @@ namespace Jawira\DoctrineDiagramBundle\Constants;
  * All valid formats for a diagram.
  *
  * @internal
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2021-2026 Jawira Portugal
  */
 class Format
 {

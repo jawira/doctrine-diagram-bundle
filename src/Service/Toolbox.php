@@ -7,6 +7,7 @@ use Jawira\DoctrineDiagramBundle\Constants\Format;
 use ReflectionClass;
 use Symfony\Component\Console\Input\InputInterface;
 use UnexpectedValueException;
+
 use function boolval;
 use function implode;
 use function in_array;
@@ -17,6 +18,9 @@ use function str_ends_with;
 
 /**
  * @internal
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2021-2026 Jawira Portugal
  */
 class Toolbox
 {
@@ -25,7 +29,7 @@ class Toolbox
    */
   public function appendExtension(string $filename, string $extension): string
   {
-    return str_ends_with($filename, ".$extension") ? $filename : "$filename.$extension";
+    return str_ends_with($filename, ".{$extension}") ? $filename : "{$filename}.{$extension}";
   }
 
   /**
@@ -47,13 +51,14 @@ class Toolbox
   public function isValidFormat(string $format): bool
   {
     $reflectionClass = new ReflectionClass(Format::class);
+
     return in_array($format, $reflectionClass->getConstants(), true);
   }
 
   /**
    * Concatenate string using a dot.
    */
-  static public function concat(string ...$params): string
+  public static function concat(string ...$params): string
   {
     return implode('.', $params);
   }
@@ -72,17 +77,21 @@ class Toolbox
   }
 
   /**
-   * Read an array of strings from Command input.
+   * Read a Symfony Console option that accepts multiple values.
    *
-   * Null value is important, it must be returned when option is not set.
-   * This method will make PHPStan happy.
+   * Symfony returns an empty array when an array option is not passed. This
+   * method returns null instead, because null means "not set by the user, use
+   * the value from the bundle configuration". An empty array is never returned.
    *
-   * @return string[]|null
+   * It also validates that every value is a string, which makes PHPStan happy.
+   *
+   * @return null|non-empty-array<string>
    */
   public function readArrayOrNullOption(InputInterface $input, string $optionName): ?array
   {
     $value = $input->getOption($optionName);
-    if ($value === null) {
+    // Symfony returns an empty array when an array option is not set
+    if (null === $value || [] === $value) {
       return null;
     }
     is_array($value) or throw new InvalidArgumentException('Input value must be array');
@@ -90,7 +99,7 @@ class Toolbox
       is_string($item) or throw new UnexpectedValueException('Array element must be string');
     }
 
-    /** @var string[] $value */
+    /** @var non-empty-array<string> $value */
     return $value;
   }
 }

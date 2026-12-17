@@ -14,18 +14,20 @@ use Symfony\Component\Config\Definition\ConfigurationInterface;
 
 /**
  * @author  Jawira PORTUGAL
+ * @copyright © 2021-2026 Jawira Portugal
  */
 class Configuration implements ConfigurationInterface
 {
   public function getConfigTreeBuilder(): TreeBuilder
   {
     $buildTree = new TreeBuilder(Config::ROOT);
-    $rootNode  = $buildTree->getRootNode();
+    $rootNode = $buildTree->getRootNode();
     $rootNode->children()
       ->append($this->erNode())
       ->append($this->classNode())
       ->append($this->convertNode())
-      ->end();
+      ->end()
+    ;
 
     return $buildTree;
   }
@@ -33,7 +35,7 @@ class Configuration implements ConfigurationInterface
   private function classNode(): ArrayNodeDefinition
   {
     $treeBuilder = new TreeBuilder(Config::CLASSN);
-    $node        = $treeBuilder->getRootNode();
+    $node = $treeBuilder->getRootNode();
 
     $node->addDefaultsIfNotSet()
       ->children()
@@ -62,7 +64,8 @@ class Configuration implements ConfigurationInterface
       ->info(Info::EXCLUDE_CLASS)
       ->scalarPrototype()->end()
       ->end()
-      ->end();
+      ->end()
+    ;
 
     return $node;
   }
@@ -70,7 +73,7 @@ class Configuration implements ConfigurationInterface
   private function erNode(): ArrayNodeDefinition
   {
     $treeBuilder = new TreeBuilder(Config::ER);
-    $node        = $treeBuilder->getRootNode();
+    $node = $treeBuilder->getRootNode();
 
     $node->addDefaultsIfNotSet()
       ->children()
@@ -99,16 +102,16 @@ class Configuration implements ConfigurationInterface
       ->info(Info::EXCLUDE_ER)
       ->scalarPrototype()->end()
       ->end()
-      ->end();
+      ->end()
+    ;
 
     return $node;
   }
 
-
   private function convertNode(): ArrayNodeDefinition
   {
     $treeBuilder = new TreeBuilder(Config::CONVERT);
-    $node        = $treeBuilder->getRootNode();
+    $node = $treeBuilder->getRootNode();
 
     $node->addDefaultsIfNotSet()
       ->children()
@@ -130,7 +133,8 @@ class Configuration implements ConfigurationInterface
       ->info(Info::SERVER)
       ->defaultValue(Fallback::SERVER)
       ->end()
-      ->end();
+      ->end()
+    ;
 
     return $node;
   }

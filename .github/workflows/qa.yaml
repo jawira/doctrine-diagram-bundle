@@ -4,14 +4,14 @@ on:
   pull_request:
   push:
     branches:
-      - master
+      - main
 
 jobs:
   qa:
     strategy:
       matrix:
-        php: [ '8.2','8.3','8.4','8.5' ]
-    runs-on: ubuntu-24.04
+        php: [ '8.2','8.3','8.4','8.5','8.6' ]
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
 
@@ -19,24 +19,27 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: mbstring, intl
+          extensions: mbstring, intl, pdo_sqlite
           coverage: xdebug
           tools: phing:v3
 
       - uses: actions/checkout@v7
 
       - name: composer:install
-        run: phing composer:install
+        run: phing -longtargets composer:install
 
       - name: composer:validate
-        run: phing composer:validate
+        run: phing -longtargets composer:validate
 
       - run: echo "PHP_CS_FIXER_IGNORE_ENV=yes" >> "$GITHUB_ENV"
       - name: cs:check
-        run: phing cs:check
+        run: phing -longtargets cs:check
 
       - name: phpstan:analyse
-        run: phing phpstan:analyse
+        run: phing -longtargets phpstan:analyse
+
+      - name: phpunit:run
+        run: phing -longtargets phpunit:check
 
       - name: composer:audit
-        run: phing composer:audit
+        run: phing -longtargets composer:audit

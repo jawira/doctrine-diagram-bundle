@@ -17,15 +17,16 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 
 /**
  * @author  Jawira Portugal
+ * @copyright © 2021-2026 Jawira Portugal
  */
 #[AsCommand('doctrine:diagram:er', 'Create an Entity-Relationship diagram.')]
 class ErCommand extends Command
 {
   public function __construct(
-    private readonly ErDiagram         $erDiagram,
+    private readonly ErDiagram $erDiagram,
     private readonly ConversionService $conversionService,
-    private readonly DumpService       $dumpService,
-    private readonly Toolbox           $toolbox,
+    private readonly DumpService $dumpService,
+    private readonly Toolbox $toolbox,
   ) {
     parent::__construct();
   }
@@ -33,7 +34,7 @@ class ErCommand extends Command
   protected function configure(): void
   {
     $this
-      ->setHelp('Create an Entity-Relationship diagram using a Doctrine ORM connection.' . PHP_EOL . PHP_EOL . Info::HELP)
+      ->setHelp('Create an Entity-Relationship diagram using a Doctrine ORM connection.'.PHP_EOL.PHP_EOL.Info::HELP)
       ->addOption(Config::FILENAME, null, InputOption::VALUE_REQUIRED, Info::FILE_NAME)
       ->addOption(Config::FORMAT, null, InputOption::VALUE_REQUIRED, Info::FORMAT)
       ->addOption(Config::SIZE, null, InputOption::VALUE_REQUIRED, Info::SIZE)
@@ -43,7 +44,8 @@ class ErCommand extends Command
       ->addOption(Config::CONNECTION, null, InputOption::VALUE_REQUIRED, Info::CONNECTION)
       ->addOption(Config::THEME, null, InputOption::VALUE_REQUIRED, Info::THEME)
       ->addOption(Config::INCLUDE, null, InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, Info::INCLUDE_ER)
-      ->addOption(Config::EXCLUDE, null, InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, Info::EXCLUDE_ER);
+      ->addOption(Config::EXCLUDE, null, InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, Info::EXCLUDE_ER)
+    ;
   }
 
   protected function execute(InputInterface $input, OutputInterface $output): int
@@ -52,21 +54,21 @@ class ErCommand extends Command
     $errorStyle->text(Info::CREDITS);
 
     $connectionName = $this->toolbox->readStringOrNullOption($input, Config::CONNECTION);
-    $size           = $this->toolbox->readStringOrNullOption($input, Config::SIZE);
-    $format         = $this->toolbox->readStringOrNullOption($input, Config::FORMAT);
-    $server         = $this->toolbox->readStringOrNullOption($input, Config::SERVER);
-    $converter      = $this->toolbox->readStringOrNullOption($input, Config::CONVERTER);
-    $jar            = $this->toolbox->readStringOrNullOption($input, Config::JAR);
-    $filename       = $this->toolbox->readStringOrNullOption($input, Config::FILENAME);
-    $theme          = $this->toolbox->readStringOrNullOption($input, Config::THEME);
-    $include        = $this->toolbox->readArrayOrNullOption($input, Config::INCLUDE);
-    $exclude        = $this->toolbox->readArrayOrNullOption($input, Config::EXCLUDE);
+    $size = $this->toolbox->readStringOrNullOption($input, Config::SIZE);
+    $format = $this->toolbox->readStringOrNullOption($input, Config::FORMAT);
+    $server = $this->toolbox->readStringOrNullOption($input, Config::SERVER);
+    $converter = $this->toolbox->readStringOrNullOption($input, Config::CONVERTER);
+    $jar = $this->toolbox->readStringOrNullOption($input, Config::JAR);
+    $filename = $this->toolbox->readStringOrNullOption($input, Config::FILENAME);
+    $theme = $this->toolbox->readStringOrNullOption($input, Config::THEME);
+    $include = $this->toolbox->readArrayOrNullOption($input, Config::INCLUDE);
+    $exclude = $this->toolbox->readArrayOrNullOption($input, Config::EXCLUDE);
 
-    $puml     = $this->erDiagram->generatePuml($connectionName, $size, $theme, $include, $exclude);
-    $content  = $this->conversionService->convert($puml, $format, $converter, $server, $jar);
+    $puml = $this->erDiagram->generatePuml($connectionName, $size, $theme, $include, $exclude);
+    $content = $this->conversionService->convert($puml, $format, $converter, $server, $jar);
     $fullName = $this->dumpService->dumpErDiagram($content, $filename, $format);
 
-    $errorStyle->success("Entity-Relationship diagram: $fullName");
+    $errorStyle->success("Entity-Relationship diagram: {$fullName}");
 
     return Command::SUCCESS;
   }
