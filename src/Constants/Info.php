@@ -5,6 +5,11 @@ namespace Jawira\DoctrineDiagramBundle\Constants;
 /**
  * All descriptions for configuration flags and config files.
  *
+ * Do not use console tags (e.g. `<info>`) in constants used by the bundle
+ * configuration, because `bin/console config:dump-reference doctrine_diagram`
+ * prints them verbatim instead of rendering them. Tags are allowed in HELP and
+ * CREDITS since these constants are only used by console commands.
+ *
  * @internal
  *
  * @author Jawira Portugal <dev@tugal.be>
@@ -13,9 +18,9 @@ namespace Jawira\DoctrineDiagramBundle\Constants;
 class Info
 {
   public const FILE_NAME = 'Destination file name, the extension is added automatically.';
-  public const FORMAT = 'Diagram format (<info>' . Format::SVG . '</info>, <info>' . Format::PNG . '</info> or <info>' . Format::PUML . '</info>).';
-  public const SIZE = 'Diagram size (<info>' . Size::MINI . '</info>, <info>' . Size::MIDI . '</info> or <info>' . Size::MAXI . '</info>).';
-  public const CONVERTER = 'How to convert puml to svg or png (<info>' . Converter::AUTO . '</info>, <info>' . Converter::JAR . '</info> or <info>' . Converter::SERVER . '</info>), <info>' . Converter::AUTO . '</info> tries a local PlantUML first, then the server.';
+  public const FORMAT = 'Diagram format ('.Format::SVG.', '.Format::PNG.' or '.Format::PUML.').';
+  public const SIZE = 'Diagram size ('.Size::MINI.', '.Size::MIDI.' or '.Size::MAXI.').';
+  public const CONVERTER = 'How to convert puml to svg or png ('.Converter::AUTO.', '.Converter::JAR.' or '.Converter::SERVER.'), '.Converter::AUTO.' tries a local PlantUML first, then the server.';
   public const SERVER = 'PlantUML server URL, used to convert puml diagrams to svg or png.';
   public const JAR = 'Path to plantuml.jar, when omitted common locations are checked.';
   public const CONNECTION = 'Doctrine connection to use, the default one is used when omitted.';
