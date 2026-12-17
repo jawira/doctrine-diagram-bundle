@@ -23,16 +23,16 @@ Usage:
   doctrine:diagram:er [options]
 
 Options:
-      --filename=FILENAME      Destination file name.
+      --filename=FILENAME      Destination file name, the extension is added automatically.
       --format=FORMAT          Diagram format (svg, png or puml).
       --size=SIZE              Diagram size (mini, midi or maxi).
-      --converter=CONVERTER    Which strategy will be used to convert puml to another format (auto, jar or server).
+      --converter=CONVERTER    How to convert puml to svg or png (auto, jar or server), auto tries a local PlantUML first, then the server.
       --server=SERVER          PlantUML server URL, used to convert puml diagrams to svg or png.
-      --jar=JAR                Path to plantuml.jar, used to convert puml diagrams to svg or png.
-      --connection=CONNECTION  Doctrine connection to use.
+      --jar=JAR                Path to plantuml.jar, when omitted common locations are checked.
+      --connection=CONNECTION  Doctrine connection to use, the default one is used when omitted.
       --theme=THEME            Theme name, this will change colors and style.
-      --include=INCLUDE        Name of the table to include in the diagram. (multiple values allowed)
-      --exclude=EXCLUDE        Name of the table to exclude from the diagram. (multiple values allowed)
+      --include=INCLUDE        Tables and views to include in the diagram, wildcards * and ? are allowed. (multiple values allowed)
+      --exclude=EXCLUDE        Tables and views to exclude from the diagram, wildcards * and ? are allowed. (multiple values allowed)
 ```
 
 ```console
@@ -44,16 +44,16 @@ Usage:
   doctrine:diagram:class [options]
 
 Options:
-      --filename=FILENAME    Destination file name.
+      --filename=FILENAME    Destination file name, the extension is added automatically.
       --format=FORMAT        Diagram format (svg, png or puml).
       --size=SIZE            Diagram size (mini, midi or maxi).
-      --converter=CONVERTER  Which strategy will be used to convert puml to another format (auto, jar or server).
+      --converter=CONVERTER  How to convert puml to svg or png (auto, jar or server), auto tries a local PlantUML first, then the server.
       --server=SERVER        PlantUML server URL, used to convert puml diagrams to svg or png.
-      --jar=JAR              Path to plantuml.jar, used to convert puml diagrams to svg or png.
-      --em=EM                Entity Manager to use.
+      --jar=JAR              Path to plantuml.jar, when omitted common locations are checked.
+      --em=EM                Entity Manager to use, the default one is used when omitted.
       --theme=THEME          Theme name, this will change colors and style.
-      --include=INCLUDE      Name of the class to include in the diagram. (multiple values allowed)
-      --exclude=EXCLUDE      Name of the class to exclude from the diagram. (multiple values allowed)
+      --include=INCLUDE      Classes to include in the diagram (with namespace), wildcards * and ? are allowed. (multiple values allowed)
+      --exclude=EXCLUDE      Classes to exclude from the diagram (with namespace), wildcards * and ? are allowed. (multiple values allowed)
 ```
 
 !!! tip
