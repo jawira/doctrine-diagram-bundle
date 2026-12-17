@@ -133,6 +133,8 @@ class IncludeExcludeTest extends TestCase
 
     $container = new ContainerBuilder();
     $container->setParameter('kernel.project_dir', sys_get_temp_dir());
+    $container->setParameter('kernel.build_dir', sys_get_temp_dir());
+    $container->setParameter('kernel.environment', 'test');
     $container->set('doctrine', $doctrine);
     (new DoctrineDiagramExtension())->load([[$type => $config, 'convert' => ['format' => 'puml']]], $container);
 
